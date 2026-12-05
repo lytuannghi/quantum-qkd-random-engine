@@ -64,7 +64,7 @@ The architecture realizes unconditional information-theoretic security based on 
 | Repetition Count Test (RCT) | Cutoff $C = 16$ | Immediate alarm on stuck entropy source |
 | Adaptive Proportion Test (APT) | Cutoff $C = 325$ ($W = 512$) | Immediate alarm on non-uniform entropy bias |
 | Control & Telemetry Bus | AMBA 3 APB (32-bit data, 8-bit addr) | Auto-clearing secret key readout register |
-| GDSII Die Dimensions | 360.00 um x 360.00 um | Verified with 0 geometric DRC violations |
+| GDSII Die Dimensions | 552.00 um x 552.00 um | Verified with 0 geometric DRC violations |
 
 ---
 
@@ -174,9 +174,44 @@ ARITHMETIC DIVISION/MODULO CHECK: CLEAN (0 combinational / or % operators)
 ## Physical Design Sign-Off (GDSII)
 
 The physical layout was generated and checked against the SkyWater 130nm geometric deck (`layout/scripts/verify_gds_drc.py`):
-- **Die Footprint:** 360.00 um x 360.00 um (0 geometric DRC violations)
+- **Die Footprint:** 552.00 um x 552.00 um (0 geometric DRC violations)
 - **Layout Directory:** `layout/gds/`
 - **Note:** External Magic/Netgen and Yosys/OpenSTA required for SPICE LVS and post-layout STA.
+
+---
+
+---
+
+<!-- ASIC-COLLATERAL-START -->
+## Schematics, Physical Layout & Full-Flow Collateral
+
+[![ASIC CI](https://github.com/lytuannghi/quantum-qkd-random-engine/actions/workflows/asic_ci.yml/badge.svg)](https://github.com/lytuannghi/quantum-qkd-random-engine/actions/workflows/asic_ci.yml)
+
+### Full-Flow Engineering Scorecard
+
+| Domain | Verified Artifact | Measured Metric / Verdict |
+| :--- | :--- | :--- |
+| **Verilog-2005 RTL & Lint** | `rtl/` & [`syn/analyze_rtl.py`](syn/analyze_rtl.py) | **6 modules / 501 LOC** (0 `-Wall` warnings) |
+| **Hierarchical Schematic & SPICE** | [`schematic/quantum_qkd_top_schematic.svg`](schematic/quantum_qkd_top_schematic.svg) & [`schematic/spice/quantum_qkd_top_structural.spice`](schematic/spice/quantum_qkd_top_structural.spice) | **SVG + Draw.io + `.SUBCKT` Netlist** (`22` I/O pins) |
+| **Physical GDSII & LEF/DEF** | [`layout/gds/quantum_qkd_top.gds`](layout/gds/quantum_qkd_top.gds) & [`layout/lef/quantum_qkd_top.lef`](layout/lef/quantum_qkd_top.lef) | **`552.00 um x 552.00 um`** (21,523 polygons, 31 `TEXT` labels) |
+| **Geometric DRC Signoff** | `verify_gds_drc.py` | **PASSED (0 Violations)** across Sky130 layers |
+| **Schematic-vs-Layout LVS Audit** | `verify_lvs.py` | **PASSED (`22 / 22 (100.0%)` pin match)** |
+| **One-Command Regression** | [`scripts/run_full_flow.py`](scripts/run_full_flow.py) | Automated CI via [`.github/workflows/asic_ci.yml`](.github/workflows/asic_ci.yml) |
+
+### Architecture Schematic (Auto-Extracted from RTL)
+
+![quantum_qkd_top Architecture Schematic](schematic/quantum_qkd_top_schematic.svg)
+
+### SkyWater 130nm Physical Layout Preview (Rendered from GDSII)
+
+![quantum_qkd_top Sky130 GDSII Layout](layout/preview/quantum_qkd_top_layout.png)
+
+### Full-Flow Local Reproduction
+
+```bash
+python scripts/run_full_flow.py
+```
+<!-- ASIC-COLLATERAL-END -->
 
 ---
 

@@ -1,0 +1,98 @@
+VERSION 5.8 ;
+DIVIDERCHAR "/" ;
+BUSBITCHARS "[]" ;
+DESIGN quantum_qkd_top ;
+TECHNOLOGY SkyWater_130nm ;
+UNITS DISTANCE MICRONS 1000 ;
+DIEAREA ( 0 0 ) ( 552000 552000 ) ;
+
+COMPONENTS 6 ;
+  - u_sifting qkd_bb84_sifting_engine + FIXED ( 51000 51000 ) N ;
+  - u_reconciler cascade_error_reconciler + FIXED ( 205000 51000 ) N ;
+  - u_privacy toeplitz_privacy_amplification + FIXED ( 359000 51000 ) N ;
+  - u_trng_health nist_sp800_90b_health_test + FIXED ( 51000 282000 ) N ;
+  - u_regs qkd_regs_apb + FIXED ( 205000 282000 ) N ;
+  - u_aux_tile_5 sky130_stdcell_tile + FIXED ( 359000 282000 ) N ;
+END COMPONENTS
+
+PINS 24 ;
+  - clk + NET clk + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 88500 21500 ) N ;
+  - rst_n + NET rst_n + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 163500 21500 ) N ;
+  - raw_event_valid + NET raw_event_valid + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 238500 21500 ) N ;
+  - alice_basis + NET alice_basis + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 313500 21500 ) N ;
+  - alice_bit + NET alice_bit + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 388500 21500 ) N ;
+  - bob_basis + NET bob_basis + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 463500 21500 ) N ;
+  - bob_bit + NET bob_bit + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 88500 530500 ) N ;
+  - trng_sample_valid + NET trng_sample_valid + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 163500 530500 ) N ;
+  - trng_sample + NET trng_sample + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 238500 530500 ) N ;
+  - alice_block_parity + NET alice_block_parity + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 313500 530500 ) N ;
+  - alice_ref_block + NET alice_ref_block + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 388500 530500 ) N ;
+  - paddr + NET paddr + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 463500 530500 ) N ;
+  - psel + NET psel + DIRECTION INPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 21500 88500 ) N ;
+  - penable + NET penable + DIRECTION INPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 21500 163500 ) N ;
+  - pwrite + NET pwrite + DIRECTION INPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 21500 238500 ) N ;
+  - pwdata + NET pwdata + DIRECTION INPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 21500 313500 ) N ;
+  - prdata + NET prdata + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 21500 388500 ) N ;
+  - pready + NET pready + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 21500 463500 ) N ;
+  - pslverr + NET pslverr + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 530500 88500 ) N ;
+  - irq_key_ready + NET irq_key_ready + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 530500 163500 ) N ;
+  - alarm_eve_detected + NET alarm_eve_detected + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 530500 238500 ) N ;
+  - alarm_trng_fault + NET alarm_trng_fault + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 530500 313500 ) N ;
+  - NC_PAD_22 + NET NC_PAD_22 + DIRECTION INOUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 530500 388500 ) N ;
+  - NC_PAD_23 + NET NC_PAD_23 + DIRECTION INOUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 530500 463500 ) N ;
+END PINS
+
+SPECIALNETS 2 ;
+  - VDD + USE POWER + ROUTED met5 5000 ( 26000 28500 ) ( 526000 28500 ) ;
+  - VSS + USE GROUND + ROUTED met5 5000 ( 34000 36500 ) ( 518000 36500 ) ;
+END SPECIALNETS
+
+END DESIGN

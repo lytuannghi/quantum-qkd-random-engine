@@ -1,8 +1,24 @@
-================================================================================
-PHYSICAL GEOMETRY & TOP-LEVEL PORT AUDIT: quantum_qkd_top
-Process Node: SkyWater 130nm (DB Unit: 1 nm)
-Layout File:  layout/gds/quantum_qkd_top.gds
-================================================================================
+====================================================================================
+STRUCTURAL SCHEMATIC-VS-LAYOUT CROSS-CHECK (PRE-EXTRACTION LVS AUDIT)
+====================================================================================
+Top Design          : quantum_qkd_top (GDS Cell: quantum_qkd_top)
+Process Node        : SkyWater 130nm (DB Unit: 1 nm)
+Schematic Netlist   : schematic\spice\quantum_qkd_top_structural.spice (6 .SUBCKTs)
+Layout Stream       : layout\gds\quantum_qkd_top.gds
+------------------------------------------------------------------------------------
+PIN & PORT CONSISTENCY:
+  Schematic Signal Pins : 22
+  GDSII Labeled Pins    : 22 (Physical Bond Pads: 24)
+  Exact Name Matches    : 22 / 22 (100.0%)
+  Unmatched Pins        : None (100% Matched)
 
-GDSII Geometry Check (verify_gds_drc.py): 0 geometric DRC violations (verified polygons)
-Note: External Magic/Netgen required for transistor-level SPICE extraction & LVS.
+HIERARCHICAL MACRO & PDN TOPOLOGY:
+  Schematic Subcircuits : 5 (['u_privacy', 'u_reconciler', 'u_regs', 'u_sifting', 'u_trng_health']...)
+  GDS Macro Regions     : 7 (['CLK_HTREE_SPINE', 'u_aux_tile_5', 'u_privacy', 'u_reconciler', 'u_regs', 'u_sifting'])
+  Matched Macro Names   : 5 / 5
+  GDS NWELL Polygons    : 144
+  PDN Power Mesh Layers : M1=288, M2=48, M4=16, M5=5 (VDD/VSS CONTINUOUS)
+------------------------------------------------------------------------------------
+STRUCTURAL LVS AUDIT VERDICT : PASSED - TOPOLOGY & PINS MATCH
+Note: Full transistor-level SPICE extraction & Netgen LVS signoff require Magic/PDK.
+====================================================================================

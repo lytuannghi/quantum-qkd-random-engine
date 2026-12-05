@@ -1,0 +1,227 @@
+VERSION 5.8 ;
+BUSBITCHARS "[]" ;
+DIVIDERCHAR "/" ;
+# Technology: SkyWater 130nm (1 DBU = 1 nm)
+
+MACRO quantum_qkd_top
+  CLASS BLOCK ;
+  ORIGIN 0.000 0.000 ;
+  SIZE 552.000 BY 552.000 ;
+  SYMMETRY X Y R90 ;
+  PIN clk
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 87.000 19.000 90.000 24.000 ;
+    END
+  END clk
+  PIN rst_n
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 162.000 19.000 165.000 24.000 ;
+    END
+  END rst_n
+  PIN raw_event_valid
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 237.000 19.000 240.000 24.000 ;
+    END
+  END raw_event_valid
+  PIN alice_basis
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 312.000 19.000 315.000 24.000 ;
+    END
+  END alice_basis
+  PIN alice_bit
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 387.000 19.000 390.000 24.000 ;
+    END
+  END alice_bit
+  PIN bob_basis
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 462.000 19.000 465.000 24.000 ;
+    END
+  END bob_basis
+  PIN bob_bit
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 87.000 528.000 90.000 533.000 ;
+    END
+  END bob_bit
+  PIN trng_sample_valid
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 162.000 528.000 165.000 533.000 ;
+    END
+  END trng_sample_valid
+  PIN trng_sample
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 237.000 528.000 240.000 533.000 ;
+    END
+  END trng_sample
+  PIN alice_block_parity
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 312.000 528.000 315.000 533.000 ;
+    END
+  END alice_block_parity
+  PIN alice_ref_block
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 387.000 528.000 390.000 533.000 ;
+    END
+  END alice_ref_block
+  PIN paddr
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 462.000 528.000 465.000 533.000 ;
+    END
+  END paddr
+  PIN psel
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 19.000 87.000 24.000 90.000 ;
+    END
+  END psel
+  PIN penable
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 19.000 162.000 24.000 165.000 ;
+    END
+  END penable
+  PIN pwrite
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 19.000 237.000 24.000 240.000 ;
+    END
+  END pwrite
+  PIN pwdata
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 19.000 312.000 24.000 315.000 ;
+    END
+  END pwdata
+  PIN prdata
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 19.000 387.000 24.000 390.000 ;
+    END
+  END prdata
+  PIN pready
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 19.000 462.000 24.000 465.000 ;
+    END
+  END pready
+  PIN pslverr
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 528.000 87.000 533.000 90.000 ;
+    END
+  END pslverr
+  PIN irq_key_ready
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 528.000 162.000 533.000 165.000 ;
+    END
+  END irq_key_ready
+  PIN alarm_eve_detected
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 528.000 237.000 533.000 240.000 ;
+    END
+  END alarm_eve_detected
+  PIN alarm_trng_fault
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 528.000 312.000 533.000 315.000 ;
+    END
+  END alarm_trng_fault
+  PIN NC_PAD_22
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 528.000 387.000 533.000 390.000 ;
+    END
+  END NC_PAD_22
+  PIN NC_PAD_23
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 528.000 462.000 533.000 465.000 ;
+    END
+  END NC_PAD_23
+  PIN VDD
+    DIRECTION INOUT ;
+    USE POWER ;
+    PORT
+      LAYER met5 ;
+      RECT 26.000 26.000 526.000 31.000 ;
+    END
+  END VDD
+  PIN VSS
+    DIRECTION INOUT ;
+    USE GROUND ;
+    PORT
+      LAYER met5 ;
+      RECT 26.000 34.000 526.000 39.000 ;
+    END
+  END VSS
+  OBS
+    LAYER met4 ;
+      RECT 26.000 26.000 526.000 526.000 ;
+    LAYER met5 ;
+      RECT 26.000 26.000 526.000 526.000 ;
+  END
+END quantum_qkd_top
+
+END LIBRARY

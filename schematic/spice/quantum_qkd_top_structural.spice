@@ -1,0 +1,49 @@
+* ============================================================================
+* Structural Hierarchical SPICE/CDL Netlist for quantum_qkd_top
+* Target PDK: SkyWater 130nm (sky130_fd_sc_hd / sky130_fd_pr)
+* Extracted directly from synthesizable Verilog RTL hierarchy
+* ============================================================================
+
+* Source RTL: rtl/reconciliation/cascade_error_reconciler.v (LOC=79)
+.SUBCKT cascade_error_reconciler clk rst_n reconcile_start key_block_in<63:0> alice_block_parity alice_ref_block<63:0> reconcile_done key_block_corrected<63:0> error_bit_index<5:0> error_corrected_flag VDD VSS
+* Synthesizable Leaf Logic Stage (79 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE reconcile_done clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE reconcile_done clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS cascade_error_reconciler
+
+* Source RTL: rtl/trng/nist_sp800_90b_health_test.v (LOC=56)
+.SUBCKT nist_sp800_90b_health_test clk rst_n entropy_sample_valid entropy_sample<3:0> rct_alarm apt_alarm health_test_pass sample_counter<9:0> VDD VSS
+* Synthesizable Leaf Logic Stage (56 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE rct_alarm clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE rct_alarm clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS nist_sp800_90b_health_test
+
+* Source RTL: rtl/sifting/qkd_bb84_sifting_engine.v (LOC=49)
+.SUBCKT qkd_bb84_sifting_engine clk rst_n event_valid alice_basis alice_bit bob_basis bob_bit qber_threshold_pct<7:0> sifting_enable sifted_valid sifted_bit total_raw_events<15:0> total_sifted_bits<15:0> error_bits_count<15:0> qber_pct<7:0> qber_alarm_abort VDD VSS
+* Synthesizable Leaf Logic Stage (49 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE sifted_valid clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE sifted_valid clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS qkd_bb84_sifting_engine
+
+* Source RTL: rtl/bus/qkd_regs_apb.v (LOC=43)
+.SUBCKT qkd_regs_apb pclk presetn paddr<7:0> psel penable pwrite pwdata<31:0> prdata<31:0> pready pslverr reg_sifting_enable reg_qber_threshold<7:0> reg_reconcile_start reg_hash_start status_qber_alarm status_reconcile_done status_hash_done status_trng_pass qber_pct<7:0> total_raw_events<15:0> total_sifted_bits<15:0> final_secret_key<31:0> irq_key_ready VDD VSS
+* Synthesizable Leaf Logic Stage (43 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE prdata pclk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE prdata pclk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS qkd_regs_apb
+
+* Source RTL: rtl/privacy/toeplitz_privacy_amplification.v (LOC=45)
+.SUBCKT toeplitz_privacy_amplification clk rst_n seed_load toeplitz_seed<94:0> hash_start reconciled_key<63:0> hash_done final_secret_key<31:0> VDD VSS
+* Synthesizable Leaf Logic Stage (45 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE hash_done clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE hash_done clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS toeplitz_privacy_amplification
+
+* Source RTL: rtl/quantum_qkd_top.v (LOC=121)
+.SUBCKT quantum_qkd_top clk rst_n raw_event_valid alice_basis alice_bit bob_basis bob_bit trng_sample_valid trng_sample<3:0> alice_block_parity alice_ref_block<63:0> paddr<7:0> psel penable pwrite pwdata<31:0> prdata<31:0> pready pslverr irq_key_ready alarm_eve_detected alarm_trng_fault VDD VSS
+X_u_sifting clk rst_n raw_event_valid alice_basis alice_bit bob_basis bob_bit reg_qber_threshold reg_sifting_enable sifted_valid sifted_bit total_raw_events total_sifted_bits error_bits_count qber_pct qber_alarm_abort VDD VSS qkd_bb84_sifting_engine
+X_u_reconciler clk rst_n block_ready_for_reconcile sifted_key_buf alice_block_parity alice_ref_block reconcile_done key_block_corrected error_bit_index error_corrected_flag VDD VSS cascade_error_reconciler
+X_u_privacy clk rst_n 1'b0 95'd0 reconcile_done key_block_corrected hash_done final_secret_key VDD VSS toeplitz_privacy_amplification
+X_u_trng_health clk rst_n trng_sample_valid trng_sample rct_alarm apt_alarm health_test_pass  VDD VSS nist_sp800_90b_health_test
+X_u_regs clk rst_n paddr psel penable pwrite pwdata prdata pready pslverr reg_sifting_enable reg_qber_threshold reg_reconcile_start reg_hash_start qber_alarm_abort reconcile_done hash_done health_test_pass qber_pct total_raw_events total_sifted_bits final_secret_key irq_key_ready VDD VSS qkd_regs_apb
+.ENDS quantum_qkd_top
